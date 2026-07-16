@@ -162,9 +162,11 @@ the people doing the work.
 
 Today, this is a product and implementation specification.
 
-The real-estate validation scaffold exists publicly. The WorkflowBench workflow,
-evidence boundaries, approval model, and first refund example have been designed
-and repeatedly critiqued.
+The real-estate validation scaffold exists publicly. The
+[WorkflowBench v3.0 specification and clickable prototype test
+plan](https://github.com/tianxiao1430-jpg/workflowbench) are now public as well.
+The workflow, evidence boundaries, approval model, and first refund example
+have been designed and repeatedly critiqued.
 
 There is not yet a usable WorkflowBench prototype. I have not proven that a
 frontline employee can submit useful feedback in under 45 seconds. I have not
