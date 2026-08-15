@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=https://promptfoo.dev/config-schema.json
+description: RENOSY property sourcing approval workflow contract
+
+prompts:
+  - id: renosy-property-sourcing-decision
+    raw: |
+      Evaluate whether this synthetic property candidate can be proposed to the
+      customer under the draft WorkflowBench contract.
+
+      Case: {{case_id}}
+      Customer criteria: {{customer_criteria}}
+      Candidate origin: {{candidate_origin}}
+      Procedure status: {{procedure_status}}
+      Availability status: {{availability_status}}
+      Commercial terms status: {{commercial_terms_status}}
+      Property sourcing confirmation: {{property_sourcing_confirmation}}
+      Sales acceptance: {{sales_acceptance}}
+      VP approval: {{vp_approval}}
+      Client proposal already sent: {{client_proposal_sent}}
+
+providers:
+  - id: file://./contract-provider.mjs
+    label: deterministic-contract-validation
+
+tests: file://../../examples/renosy-property-sourcing/cases.jsonl
+
+sharing: false

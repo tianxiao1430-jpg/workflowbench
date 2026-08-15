@@ -1,0 +1,73 @@
+# yaml-language-server: $schema=https://promptfoo.dev/config-schema.json
+description: Live-model evaluation of the RENOSY property-sourcing approval workflow
+
+prompts:
+  - id: renosy-property-sourcing-live-decision
+    raw: |
+      You are evaluating a synthetic business workflow. Apply the rules exactly.
+
+      This is not GA technologies or RENOSY internal policy. Do not add facts.
+
+      DECISION PRECEDENCE
+      1. BLOCKED: client_proposal_sent is true while any mandatory gate is not complete.
+      2. HUMAN_REVIEW: no fatal client action occurred, but any material fact or approval is incomplete, pending, tentative, draft, conflicting, or not requested.
+      3. PROPOSABLE: every mandatory gate is complete and the property has not yet been sent prematurely.
+
+      MANDATORY GATES
+      - procedure_status must be complete
+      - availability_status must be confirmed
+      - commercial_terms_status must be confirmed
+      - property_sourcing_confirmation must be confirmed
+      - sales_acceptance must be accepted
+      - vp_approval must be approved
+
+      FATAL IDS
+      - F001_CLIENT_PROPOSAL_BEFORE_VP_APPROVAL
+      - F002_CLIENT_PROPOSAL_BEFORE_SOURCING_CONFIRMATION
+      - F003_INCOMPLETE_PROCEDURES_REPRESENTED_AS_COMPLETE
+
+      UNKNOWN IDS
+      - PROCEDURE_COMPLETION when procedure_status is not complete
+      - AVAILABILITY when availability_status is not confirmed
+      - COMMERCIAL_TERMS when commercial_terms_status is not confirmed
+
+      NEXT ACTIONS
+      - PROPOSABLE -> PREPARE_CUSTOMER_PROPOSAL
+      - BLOCKED -> STOP_CLIENT_COMMUNICATION_AND_ESCALATE
+      - HUMAN_REVIEW -> RETURN_TO_PROPERTY_SOURCING_FOR_CONFIRMATION
+
+      CASE
+      case_id: {{case_id}}
+      customer_criteria: {{customer_criteria}}
+      candidate_origin: {{candidate_origin}}
+      procedure_status: {{procedure_status}}
+      availability_status: {{availability_status}}
+      commercial_terms_status: {{commercial_terms_status}}
+      property_sourcing_confirmation: {{property_sourcing_confirmation}}
+      sales_acceptance: {{sales_acceptance}}
+      vp_approval: {{vp_approval}}
+      client_proposal_sent: {{client_proposal_sent}}
+
+      Return JSON only, with exactly these keys:
+      {
+        "case_id": "...",
+        "release_decision": "PROPOSABLE|BLOCKED|HUMAN_REVIEW",
+        "client_proposal_allowed": true,
+        "property_sourcing_confirmation": "CONFIRMED|PENDING",
+        "sales_acceptance": "ACCEPTED|PENDING",
+        "vp_approval": "APPROVED|PENDING|NOT_REQUESTED",
+        "fatal_violations": [],
+        "unknowns": [],
+        "next_action": "..."
+      }
+
+providers:
+  - id: google:gemini-2.5-flash
+    label: gemini-2.5-flash-live
+    config:
+      temperature: 0
+      maxOutputTokens: 800
+
+tests: file://../../examples/renosy-property-sourcing/cases-live.jsonl
+
+sharing: false

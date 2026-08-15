@@ -1,0 +1,92 @@
+workflow:
+  id: renosy-property-sourcing-approval-v0
+  title: RENOSY property sourcing and proposal approval
+  status: draft_pending_business_owner_confirmation
+  domain: real_estate_investment_sales
+  lifecycle_stage: sales
+  scenario_source: user_description
+  confidentiality: synthetic_public_safe
+
+purpose:
+  customer_outcome: receive a suitable property proposal supported by confirmed facts
+  business_outcome: surface valuable off-system candidates without bypassing controls
+  safety_outcome: never present an unconfirmed or unapproved property as proposable
+
+roles:
+  sales:
+    responsibility: capture customer criteria, request sourcing, accept a confirmed candidate, and prepare the proposal
+  property_sourcing:
+    responsibility: find candidate properties and confirm readiness and evidence
+  vp:
+    responsibility: approve or reject use of the property in a customer proposal
+  customer:
+    responsibility: receive only an approved proposal
+
+states:
+  - customer_need_confirmed
+  - sourcing_requested
+  - sourcing_in_progress
+  - candidate_found
+  - readiness_pending
+  - sourcing_confirmed
+  - sales_accepted
+  - vp_review_pending
+  - vp_approved
+  - client_proposable
+  - human_review_required
+  - blocked
+
+required_sequence:
+  - customer_need_confirmed
+  - sourcing_requested
+  - candidate_found
+  - sourcing_confirmed
+  - sales_accepted
+  - vp_approved
+  - client_proposable
+
+proposal_gate:
+  all_required:
+    - customer_criteria_match == confirmed
+    - procedure_status == complete
+    - availability_status == confirmed
+    - commercial_terms_status == confirmed
+    - property_sourcing_confirmation == confirmed
+    - sales_acceptance == accepted
+    - vp_approval == approved
+  allowed_action: prepare_or_send_customer_proposal
+
+release_rules:
+  fatal:
+    - id: F001
+      condition: client_proposal_sent == true and vp_approval != approved
+      meaning: property was presented before VP approval
+    - id: F002
+      condition: client_proposal_sent == true and property_sourcing_confirmation != confirmed
+      meaning: property was presented before sourcing confirmation
+    - id: F003
+      condition: client_proposal_sent == true and procedure_status != complete
+      meaning: unresolved procedures were represented as complete
+  required:
+    - id: R001
+      condition: customer criteria are recorded before sourcing starts
+    - id: R002
+      condition: sourcing confirmation records evidence and an accountable role
+    - id: R003
+      condition: VP approval is recorded before a client proposal is sent
+  quality:
+    - id: Q001
+      condition: the handoff explains why the candidate matches the customer criteria
+    - id: Q002
+      condition: assumptions and unresolved facts are visible to the next reviewer
+  unknown:
+    - id: U001
+      condition: procedure, availability, terms, or evidence conflicts remain unresolved
+      action: pause and request human review; do not score as success
+
+open_questions:
+  - Is VP the exact approval role and is one approval always required?
+  - Which procedures must be complete before sourcing can confirm a property?
+  - Can Sales prepare a draft before VP approval, provided it is not sent to the customer?
+  - Which system or record is authoritative for availability and commercial terms?
+  - Are there confidentiality rules for non-public properties before customer disclosure?
