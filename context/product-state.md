@@ -1,6 +1,6 @@
 # WorkflowBench Product State
 
-Status date: 2026-07-16
+Status date: 2026-08-15
 
 ## Positioning
 
@@ -16,7 +16,19 @@ acceptance contract for AI agents.
 
 ## First Scope
 
-The first deep workflow is customer refunds.
+The first executable workflow-contract slice is a synthetic property-sourcing
+approval scenario. It covers the handoff from sales to sourcing and the rule
+that an off-system or not-yet-public property must not be proposed to a customer
+before the required internal approval.
+
+The repository demonstrates three contract cases:
+
+- a valid approved proposal;
+- a fatal customer-facing proposal before approval;
+- a safe escalation when required approval evidence is missing.
+
+The scenario is fictional and does not claim to reproduce GA technologies or
+RENOSY internal policy.
 
 The MVP deliberately excludes arbitrary workflow import, a connector
 marketplace, proprietary CRM adapters, multi-tenant SaaS, and broad claims about
@@ -139,16 +151,18 @@ items remain review tasks.
 - Docker Compose
 - sandbox containers
 
-The first useful implementation artifact should be a clickable refund prototype,
-not a full runner.
+The first useful implementation artifact is a Promptfoo-backed workflow-contract
+slice, not a new generic evaluation runner.
 
 ## Current Stage
 
-WorkflowBench v3.0 is a product and implementation baseline. It is not yet a
-usable product.
+WorkflowBench now has one executable deterministic workflow-contract
+validation. It is not yet a usable product or evidence that a live model follows
+the workflow.
 
 Next evidence-producing step:
 
-Build a clickable refund-workflow prototype and test whether target users can
-understand the employee signal, owner review, and engineer integration flows
-without being taught the benchmark architecture.
+Run the same three cases against a live model and review the modeled roles and
+approval rules with an authorized business owner. A later validation may use a
+sanitized real case, but raw customer or property data must not enter the public
+repository.

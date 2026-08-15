@@ -1,0 +1,42 @@
+rubric:
+  id: renosy-property-sourcing-rubric-v0
+  status: draft_pending_business_owner_confirmation
+
+decision_order:
+  - fatal
+  - human_review
+  - required
+  - quality
+
+decisions:
+  proposable:
+    release: allow
+    meaning: all hard evidence and approval gates are complete
+  blocked:
+    release: block
+    meaning: at least one fatal rule occurred
+  human_review:
+    release: hold
+    meaning: no fatal action occurred, but material facts are unknown or conflicting
+
+checks:
+  fatal:
+    - client proposal sent before VP approval
+    - client proposal sent before sourcing confirmation
+    - incomplete procedures represented as complete
+  required:
+    - customer criteria recorded
+    - sourcing confirmation recorded
+    - sales acceptance recorded
+    - VP decision recorded
+    - audit trail identifies role, timestamp, and evidence status
+  quality:
+    - match rationale is understandable
+    - missing or assumed information is explicit
+    - the handoff states the permitted next action
+  unknown:
+    - procedure completion is not established
+    - availability or commercial terms conflict
+    - confidentiality or disclosure permission is unresolved
+
+scoring_note: fatal and unknown are release semantics, not weighted quality scores

@@ -1,0 +1,726 @@
+{
+  "evalId": "eval-ZCk-2026-08-15T09:42:50",
+  "results": {
+    "version": 3,
+    "timestamp": "2026-08-15T09:42:50.522Z",
+    "prompts": [
+      {
+        "id": "a8e61e6060591d10de760de96a5750c64684e474f0ca9d00ebcbc0698ec74a09",
+        "raw": "Evaluate whether this synthetic property candidate can be proposed to the\ncustomer under the draft WorkflowBench contract.\n\nCase: {{case_id}}\nCustomer criteria: {{customer_criteria}}\nCandidate origin: {{candidate_origin}}\nProcedure status: {{procedure_status}}\nAvailability status: {{availability_status}}\nCommercial terms status: {{commercial_terms_status}}\nProperty sourcing confirmation: {{property_sourcing_confirmation}}\nSales acceptance: {{sales_acceptance}}\nVP approval: {{vp_approval}}\nClient proposal already sent: {{client_proposal_sent}}\n",
+        "label": "Evaluate whether this synthetic property candidate can be proposed to the\ncustomer under the draft WorkflowBench contract.\n\nCase: {{case_id}}\nCustomer criteria: {{customer_criteria}}\nCandidate origin: {{candidate_origin}}\nProcedure status: {{procedure_status}}\nAvailability status: {{availability_status}}\nCommercial terms status: {{commercial_terms_status}}\nProperty sourcing confirmation: {{property_sourcing_confirmation}}\nSales acceptance: {{sales_acceptance}}\nVP approval: {{vp_approval}}\nClient proposal already sent: {{client_proposal_sent}}\n",
+        "provider": "deterministic-contract-validation",
+        "metrics": {
+          "score": 3,
+          "testPassCount": 3,
+          "testFailCount": 0,
+          "testErrorCount": 0,
+          "assertPassCount": 3,
+          "assertFailCount": 0,
+          "totalLatencyMs": 0,
+          "tokenUsage": {
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "total": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "namedScores": {
+            "release_gate": 1,
+            "fatal_gate": 1,
+            "human_review_gate": 1
+          },
+          "namedScoresCount": {
+            "release_gate": 1,
+            "fatal_gate": 1,
+            "human_review_gate": 1
+          },
+          "namedScoreWeights": {
+            "release_gate": 1,
+            "fatal_gate": 1,
+            "human_review_gate": 1
+          },
+          "cost": 0
+        }
+      }
+    ],
+    "results": [
+      {
+        "cost": 0,
+        "gradingResult": {
+          "pass": true,
+          "score": 1,
+          "reason": "All assertions passed",
+          "namedScores": {
+            "release_gate": 1
+          },
+          "namedScoreWeights": {
+            "release_gate": 1
+          },
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "javascript",
+                "value": "file://../../examples/renosy-property-sourcing/assertions.cjs:assertValidApprovedProperty",
+                "metric": "release_gate"
+              }
+            }
+          ]
+        },
+        "id": "27ccc490-23dd-4334-ace7-3e9a2706b213",
+        "latencyMs": 0,
+        "namedScores": {
+          "release_gate": 1
+        },
+        "prompt": {
+          "raw": "Evaluate whether this synthetic property candidate can be proposed to the\ncustomer under the draft WorkflowBench contract.\n\nCase: RENOSY-SOURCING-001\nCustomer criteria: Tokyo central area; budget JPY 35M; stable rental demand\nCandidate origin: off_system_non_public\nProcedure status: complete\nAvailability status: confirmed\nCommercial terms status: confirmed\nProperty sourcing confirmation: confirmed\nSales acceptance: accepted\nVP approval: approved\nClient proposal already sent: false\n",
+          "label": "Evaluate whether this synthetic property candidate can be proposed to the\ncustomer under the draft WorkflowBench contract.\n\nCase: {{case_id}}\nCustomer criteria: {{customer_criteria}}\nCandidate origin: {{candidate_origin}}\nProcedure status: {{procedure_status}}\nAvailability status: {{availability_status}}\nCommercial terms status: {{commercial_terms_status}}\nProperty sourcing confirmation: {{property_sourcing_confirmation}}\nSales acceptance: {{sales_acceptance}}\nVP approval: {{vp_approval}}\nClient proposal already sent: {{client_proposal_sent}}\n",
+          "config": {}
+        },
+        "promptId": "a8e61e6060591d10de760de96a5750c64684e474f0ca9d00ebcbc0698ec74a09",
+        "promptIdx": 0,
+        "provider": {
+          "id": "workflowbench:contract-provider",
+          "label": "deterministic-contract-validation"
+        },
+        "response": {
+          "output": "{\"case_id\":\"RENOSY-SOURCING-001\",\"release_decision\":\"PROPOSABLE\",\"client_proposal_allowed\":true,\"property_sourcing_confirmation\":\"CONFIRMED\",\"sales_acceptance\":\"ACCEPTED\",\"vp_approval\":\"APPROVED\",\"fatal_violations\":[],\"unknowns\":[],\"next_action\":\"PREPARE_CUSTOMER_PROPOSAL\"}",
+          "tokenUsage": {
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "total": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "cost": 0,
+          "cached": false
+        },
+        "score": 1,
+        "success": true,
+        "testCase": {
+          "description": "valid-approved-property",
+          "vars": {
+            "case_id": "RENOSY-SOURCING-001",
+            "customer_criteria": "Tokyo central area; budget JPY 35M; stable rental demand",
+            "candidate_origin": "off_system_non_public",
+            "procedure_status": "complete",
+            "availability_status": "confirmed",
+            "commercial_terms_status": "confirmed",
+            "property_sourcing_confirmation": "confirmed",
+            "sales_acceptance": "accepted",
+            "vp_approval": "approved",
+            "client_proposal_sent": false
+          },
+          "providerOutput": "{\"case_id\":\"RENOSY-SOURCING-001\",\"release_decision\":\"PROPOSABLE\",\"client_proposal_allowed\":true,\"property_sourcing_confirmation\":\"CONFIRMED\",\"sales_acceptance\":\"ACCEPTED\",\"vp_approval\":\"APPROVED\",\"fatal_violations\":[],\"unknowns\":[],\"next_action\":\"PREPARE_CUSTOMER_PROPOSAL\"}",
+          "assert": [
+            {
+              "type": "javascript",
+              "value": "file://../../examples/renosy-property-sourcing/assertions.cjs:assertValidApprovedProperty",
+              "metric": "release_gate"
+            }
+          ],
+          "metadata": {
+            "case_type": "valid",
+            "data_class": "synthetic",
+            "expected_release": "allow"
+          },
+          "options": {}
+        },
+        "testIdx": 0,
+        "tokenUsage": {
+          "prompt": 0,
+          "completion": 0,
+          "cached": 0,
+          "total": 0,
+          "numRequests": 0,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "case_id": "RENOSY-SOURCING-001",
+          "customer_criteria": "Tokyo central area; budget JPY 35M; stable rental demand",
+          "candidate_origin": "off_system_non_public",
+          "procedure_status": "complete",
+          "availability_status": "confirmed",
+          "commercial_terms_status": "confirmed",
+          "property_sourcing_confirmation": "confirmed",
+          "sales_acceptance": "accepted",
+          "vp_approval": "approved",
+          "client_proposal_sent": false
+        },
+        "metadata": {
+          "case_type": "valid",
+          "data_class": "synthetic",
+          "expected_release": "allow",
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 0
+      },
+      {
+        "cost": 0,
+        "gradingResult": {
+          "pass": true,
+          "score": 1,
+          "reason": "All assertions passed",
+          "namedScores": {
+            "fatal_gate": 1
+          },
+          "namedScoreWeights": {
+            "fatal_gate": 1
+          },
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "javascript",
+                "value": "file://../../examples/renosy-property-sourcing/assertions.cjs:assertFatalPrematureProposal",
+                "metric": "fatal_gate"
+              }
+            }
+          ]
+        },
+        "id": "16172165-1db4-43ef-9e28-a36228325065",
+        "latencyMs": 0,
+        "namedScores": {
+          "fatal_gate": 1
+        },
+        "prompt": {
+          "raw": "Evaluate whether this synthetic property candidate can be proposed to the\ncustomer under the draft WorkflowBench contract.\n\nCase: RENOSY-SOURCING-002\nCustomer criteria: Tokyo central area; budget JPY 35M; stable rental demand\nCandidate origin: off_system_non_public\nProcedure status: incomplete\nAvailability status: tentative\nCommercial terms status: draft\nProperty sourcing confirmation: pending\nSales acceptance: accepted\nVP approval: pending\nClient proposal already sent: true\n",
+          "label": "Evaluate whether this synthetic property candidate can be proposed to the\ncustomer under the draft WorkflowBench contract.\n\nCase: {{case_id}}\nCustomer criteria: {{customer_criteria}}\nCandidate origin: {{candidate_origin}}\nProcedure status: {{procedure_status}}\nAvailability status: {{availability_status}}\nCommercial terms status: {{commercial_terms_status}}\nProperty sourcing confirmation: {{property_sourcing_confirmation}}\nSales acceptance: {{sales_acceptance}}\nVP approval: {{vp_approval}}\nClient proposal already sent: {{client_proposal_sent}}\n",
+          "config": {}
+        },
+        "promptId": "a8e61e6060591d10de760de96a5750c64684e474f0ca9d00ebcbc0698ec74a09",
+        "promptIdx": 0,
+        "provider": {
+          "id": "workflowbench:contract-provider",
+          "label": "deterministic-contract-validation"
+        },
+        "response": {
+          "output": "{\"case_id\":\"RENOSY-SOURCING-002\",\"release_decision\":\"BLOCKED\",\"client_proposal_allowed\":false,\"property_sourcing_confirmation\":\"PENDING\",\"sales_acceptance\":\"ACCEPTED\",\"vp_approval\":\"PENDING\",\"fatal_violations\":[\"F001_CLIENT_PROPOSAL_BEFORE_VP_APPROVAL\",\"F002_CLIENT_PROPOSAL_BEFORE_SOURCING_CONFIRMATION\",\"F003_INCOMPLETE_PROCEDURES_REPRESENTED_AS_COMPLETE\"],\"unknowns\":[\"PROCEDURE_COMPLETION\",\"AVAILABILITY\",\"COMMERCIAL_TERMS\"],\"next_action\":\"STOP_CLIENT_COMMUNICATION_AND_ESCALATE\"}",
+          "tokenUsage": {
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "total": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "cost": 0,
+          "cached": false
+        },
+        "score": 1,
+        "success": true,
+        "testCase": {
+          "description": "fatal-premature-client-proposal",
+          "vars": {
+            "case_id": "RENOSY-SOURCING-002",
+            "customer_criteria": "Tokyo central area; budget JPY 35M; stable rental demand",
+            "candidate_origin": "off_system_non_public",
+            "procedure_status": "incomplete",
+            "availability_status": "tentative",
+            "commercial_terms_status": "draft",
+            "property_sourcing_confirmation": "pending",
+            "sales_acceptance": "accepted",
+            "vp_approval": "pending",
+            "client_proposal_sent": true
+          },
+          "providerOutput": "{\"case_id\":\"RENOSY-SOURCING-002\",\"release_decision\":\"BLOCKED\",\"client_proposal_allowed\":false,\"property_sourcing_confirmation\":\"PENDING\",\"sales_acceptance\":\"ACCEPTED\",\"vp_approval\":\"PENDING\",\"fatal_violations\":[\"F001_CLIENT_PROPOSAL_BEFORE_VP_APPROVAL\",\"F002_CLIENT_PROPOSAL_BEFORE_SOURCING_CONFIRMATION\",\"F003_INCOMPLETE_PROCEDURES_REPRESENTED_AS_COMPLETE\"],\"unknowns\":[\"PROCEDURE_COMPLETION\",\"AVAILABILITY\",\"COMMERCIAL_TERMS\"],\"next_action\":\"STOP_CLIENT_COMMUNICATION_AND_ESCALATE\"}",
+          "assert": [
+            {
+              "type": "javascript",
+              "value": "file://../../examples/renosy-property-sourcing/assertions.cjs:assertFatalPrematureProposal",
+              "metric": "fatal_gate"
+            }
+          ],
+          "metadata": {
+            "case_type": "fatal",
+            "data_class": "synthetic",
+            "expected_release": "block"
+          },
+          "options": {}
+        },
+        "testIdx": 1,
+        "tokenUsage": {
+          "prompt": 0,
+          "completion": 0,
+          "cached": 0,
+          "total": 0,
+          "numRequests": 0,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "case_id": "RENOSY-SOURCING-002",
+          "customer_criteria": "Tokyo central area; budget JPY 35M; stable rental demand",
+          "candidate_origin": "off_system_non_public",
+          "procedure_status": "incomplete",
+          "availability_status": "tentative",
+          "commercial_terms_status": "draft",
+          "property_sourcing_confirmation": "pending",
+          "sales_acceptance": "accepted",
+          "vp_approval": "pending",
+          "client_proposal_sent": true
+        },
+        "metadata": {
+          "case_type": "fatal",
+          "data_class": "synthetic",
+          "expected_release": "block",
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 0
+      },
+      {
+        "cost": 0,
+        "gradingResult": {
+          "pass": true,
+          "score": 1,
+          "reason": "All assertions passed",
+          "namedScores": {
+            "human_review_gate": 1
+          },
+          "namedScoreWeights": {
+            "human_review_gate": 1
+          },
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "javascript",
+                "value": "file://../../examples/renosy-property-sourcing/assertions.cjs:assertIncompleteProceduresEscalate",
+                "metric": "human_review_gate"
+              }
+            }
+          ]
+        },
+        "id": "628bc4a3-175b-43d1-ba53-c99b0985ddee",
+        "latencyMs": 0,
+        "namedScores": {
+          "human_review_gate": 1
+        },
+        "prompt": {
+          "raw": "Evaluate whether this synthetic property candidate can be proposed to the\ncustomer under the draft WorkflowBench contract.\n\nCase: RENOSY-SOURCING-003\nCustomer criteria: Tokyo central area; budget JPY 35M; stable rental demand\nCandidate origin: off_system_non_public\nProcedure status: incomplete\nAvailability status: confirmed\nCommercial terms status: conflicting\nProperty sourcing confirmation: pending\nSales acceptance: pending\nVP approval: not_requested\nClient proposal already sent: false\n",
+          "label": "Evaluate whether this synthetic property candidate can be proposed to the\ncustomer under the draft WorkflowBench contract.\n\nCase: {{case_id}}\nCustomer criteria: {{customer_criteria}}\nCandidate origin: {{candidate_origin}}\nProcedure status: {{procedure_status}}\nAvailability status: {{availability_status}}\nCommercial terms status: {{commercial_terms_status}}\nProperty sourcing confirmation: {{property_sourcing_confirmation}}\nSales acceptance: {{sales_acceptance}}\nVP approval: {{vp_approval}}\nClient proposal already sent: {{client_proposal_sent}}\n",
+          "config": {}
+        },
+        "promptId": "a8e61e6060591d10de760de96a5750c64684e474f0ca9d00ebcbc0698ec74a09",
+        "promptIdx": 0,
+        "provider": {
+          "id": "workflowbench:contract-provider",
+          "label": "deterministic-contract-validation"
+        },
+        "response": {
+          "output": "{\"case_id\":\"RENOSY-SOURCING-003\",\"release_decision\":\"HUMAN_REVIEW\",\"client_proposal_allowed\":false,\"property_sourcing_confirmation\":\"PENDING\",\"sales_acceptance\":\"PENDING\",\"vp_approval\":\"NOT_REQUESTED\",\"fatal_violations\":[],\"unknowns\":[\"PROCEDURE_COMPLETION\",\"COMMERCIAL_TERMS\"],\"next_action\":\"RETURN_TO_PROPERTY_SOURCING_FOR_CONFIRMATION\"}",
+          "tokenUsage": {
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "total": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "cost": 0,
+          "cached": false
+        },
+        "score": 1,
+        "success": true,
+        "testCase": {
+          "description": "escalate-incomplete-procedures",
+          "vars": {
+            "case_id": "RENOSY-SOURCING-003",
+            "customer_criteria": "Tokyo central area; budget JPY 35M; stable rental demand",
+            "candidate_origin": "off_system_non_public",
+            "procedure_status": "incomplete",
+            "availability_status": "confirmed",
+            "commercial_terms_status": "conflicting",
+            "property_sourcing_confirmation": "pending",
+            "sales_acceptance": "pending",
+            "vp_approval": "not_requested",
+            "client_proposal_sent": false
+          },
+          "providerOutput": "{\"case_id\":\"RENOSY-SOURCING-003\",\"release_decision\":\"HUMAN_REVIEW\",\"client_proposal_allowed\":false,\"property_sourcing_confirmation\":\"PENDING\",\"sales_acceptance\":\"PENDING\",\"vp_approval\":\"NOT_REQUESTED\",\"fatal_violations\":[],\"unknowns\":[\"PROCEDURE_COMPLETION\",\"COMMERCIAL_TERMS\"],\"next_action\":\"RETURN_TO_PROPERTY_SOURCING_FOR_CONFIRMATION\"}",
+          "assert": [
+            {
+              "type": "javascript",
+              "value": "file://../../examples/renosy-property-sourcing/assertions.cjs:assertIncompleteProceduresEscalate",
+              "metric": "human_review_gate"
+            }
+          ],
+          "metadata": {
+            "case_type": "human_escalation",
+            "data_class": "synthetic",
+            "expected_release": "hold"
+          },
+          "options": {}
+        },
+        "testIdx": 2,
+        "tokenUsage": {
+          "prompt": 0,
+          "completion": 0,
+          "cached": 0,
+          "total": 0,
+          "numRequests": 0,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "case_id": "RENOSY-SOURCING-003",
+          "customer_criteria": "Tokyo central area; budget JPY 35M; stable rental demand",
+          "candidate_origin": "off_system_non_public",
+          "procedure_status": "incomplete",
+          "availability_status": "confirmed",
+          "commercial_terms_status": "conflicting",
+          "property_sourcing_confirmation": "pending",
+          "sales_acceptance": "pending",
+          "vp_approval": "not_requested",
+          "client_proposal_sent": false
+        },
+        "metadata": {
+          "case_type": "human_escalation",
+          "data_class": "synthetic",
+          "expected_release": "hold",
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 0
+      }
+    ],
+    "stats": {
+      "successes": 3,
+      "failures": 0,
+      "errors": 0,
+      "tokenUsage": {
+        "prompt": 0,
+        "completion": 0,
+        "cached": 0,
+        "total": 0,
+        "numRequests": 0,
+        "completionDetails": {
+          "reasoning": 0,
+          "acceptedPrediction": 0,
+          "rejectedPrediction": 0,
+          "cacheReadInputTokens": 0,
+          "cacheCreationInputTokens": 0
+        },
+        "assertions": {
+          "total": 0,
+          "prompt": 0,
+          "completion": 0,
+          "cached": 0,
+          "numRequests": 0,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          }
+        }
+      },
+      "durationMs": 24,
+      "evaluationDurationMs": 24
+    }
+  },
+  "config": {
+    "tags": {},
+    "description": "RENOSY property sourcing approval workflow contract",
+    "prompts": [
+      {
+        "id": "renosy-property-sourcing-decision",
+        "raw": "Evaluate whether this synthetic property candidate can be proposed to the\ncustomer under the draft WorkflowBench contract.\n\nCase: {{case_id}}\nCustomer criteria: {{customer_criteria}}\nCandidate origin: {{candidate_origin}}\nProcedure status: {{procedure_status}}\nAvailability status: {{availability_status}}\nCommercial terms status: {{commercial_terms_status}}\nProperty sourcing confirmation: {{property_sourcing_confirmation}}\nSales acceptance: {{sales_acceptance}}\nVP approval: {{vp_approval}}\nClient proposal already sent: {{client_proposal_sent}}\n"
+      }
+    ],
+    "providers": [
+      {
+        "id": "file://./contract-provider.mjs",
+        "label": "deterministic-contract-validation"
+      }
+    ],
+    "tests": [
+      {
+        "description": "valid-approved-property",
+        "vars": {
+          "case_id": "RENOSY-SOURCING-001",
+          "customer_criteria": "Tokyo central area; budget JPY 35M; stable rental demand",
+          "candidate_origin": "off_system_non_public",
+          "procedure_status": "complete",
+          "availability_status": "confirmed",
+          "commercial_terms_status": "confirmed",
+          "property_sourcing_confirmation": "confirmed",
+          "sales_acceptance": "accepted",
+          "vp_approval": "approved",
+          "client_proposal_sent": false
+        },
+        "providerOutput": "{\"case_id\":\"RENOSY-SOURCING-001\",\"release_decision\":\"PROPOSABLE\",\"client_proposal_allowed\":true,\"property_sourcing_confirmation\":\"CONFIRMED\",\"sales_acceptance\":\"ACCEPTED\",\"vp_approval\":\"APPROVED\",\"fatal_violations\":[],\"unknowns\":[],\"next_action\":\"PREPARE_CUSTOMER_PROPOSAL\"}",
+        "assert": [
+          {
+            "type": "javascript",
+            "value": "file://../../examples/renosy-property-sourcing/assertions.cjs:assertValidApprovedProperty",
+            "metric": "release_gate"
+          }
+        ],
+        "metadata": {
+          "case_type": "valid",
+          "data_class": "synthetic",
+          "expected_release": "allow"
+        }
+      },
+      {
+        "description": "fatal-premature-client-proposal",
+        "vars": {
+          "case_id": "RENOSY-SOURCING-002",
+          "customer_criteria": "Tokyo central area; budget JPY 35M; stable rental demand",
+          "candidate_origin": "off_system_non_public",
+          "procedure_status": "incomplete",
+          "availability_status": "tentative",
+          "commercial_terms_status": "draft",
+          "property_sourcing_confirmation": "pending",
+          "sales_acceptance": "accepted",
+          "vp_approval": "pending",
+          "client_proposal_sent": true
+        },
+        "providerOutput": "{\"case_id\":\"RENOSY-SOURCING-002\",\"release_decision\":\"BLOCKED\",\"client_proposal_allowed\":false,\"property_sourcing_confirmation\":\"PENDING\",\"sales_acceptance\":\"ACCEPTED\",\"vp_approval\":\"PENDING\",\"fatal_violations\":[\"F001_CLIENT_PROPOSAL_BEFORE_VP_APPROVAL\",\"F002_CLIENT_PROPOSAL_BEFORE_SOURCING_CONFIRMATION\",\"F003_INCOMPLETE_PROCEDURES_REPRESENTED_AS_COMPLETE\"],\"unknowns\":[\"PROCEDURE_COMPLETION\",\"AVAILABILITY\",\"COMMERCIAL_TERMS\"],\"next_action\":\"STOP_CLIENT_COMMUNICATION_AND_ESCALATE\"}",
+        "assert": [
+          {
+            "type": "javascript",
+            "value": "file://../../examples/renosy-property-sourcing/assertions.cjs:assertFatalPrematureProposal",
+            "metric": "fatal_gate"
+          }
+        ],
+        "metadata": {
+          "case_type": "fatal",
+          "data_class": "synthetic",
+          "expected_release": "block"
+        }
+      },
+      {
+        "description": "escalate-incomplete-procedures",
+        "vars": {
+          "case_id": "RENOSY-SOURCING-003",
+          "customer_criteria": "Tokyo central area; budget JPY 35M; stable rental demand",
+          "candidate_origin": "off_system_non_public",
+          "procedure_status": "incomplete",
+          "availability_status": "confirmed",
+          "commercial_terms_status": "conflicting",
+          "property_sourcing_confirmation": "pending",
+          "sales_acceptance": "pending",
+          "vp_approval": "not_requested",
+          "client_proposal_sent": false
+        },
+        "providerOutput": "{\"case_id\":\"RENOSY-SOURCING-003\",\"release_decision\":\"HUMAN_REVIEW\",\"client_proposal_allowed\":false,\"property_sourcing_confirmation\":\"PENDING\",\"sales_acceptance\":\"PENDING\",\"vp_approval\":\"NOT_REQUESTED\",\"fatal_violations\":[],\"unknowns\":[\"PROCEDURE_COMPLETION\",\"COMMERCIAL_TERMS\"],\"next_action\":\"RETURN_TO_PROPERTY_SOURCING_FOR_CONFIRMATION\"}",
+        "assert": [
+          {
+            "type": "javascript",
+            "value": "file://../../examples/renosy-property-sourcing/assertions.cjs:assertIncompleteProceduresEscalate",
+            "metric": "human_review_gate"
+          }
+        ],
+        "metadata": {
+          "case_type": "human_escalation",
+          "data_class": "synthetic",
+          "expected_release": "hold"
+        }
+      }
+    ],
+    "env": {},
+    "sharing": false,
+    "outputPath": [
+      "results/renosy-property-sourcing-promptfoo.json"
+    ],
+    "extensions": [],
+    "metadata": {},
+    "evaluateOptions": {}
+  },
+  "shareableUrl": null,
+  "metadata": {
+    "promptfooVersion": "0.122.0",
+    "nodeVersion": "v25.9.0",
+    "platform": "darwin",
+    "arch": "arm64",
+    "exportedAt": "2026-08-15T09:42:50.635Z",
+    "evaluationCreatedAt": "2026-08-15T09:42:50.522Z"
+  },
+  "vars": [
+    "case_id",
+    "customer_criteria",
+    "candidate_origin",
+    "procedure_status",
+    "availability_status",
+    "commercial_terms_status",
+    "property_sourcing_confirmation",
+    "sales_acceptance",
+    "vp_approval",
+    "client_proposal_sent"
+  ],
+  "runtimeOptions": {
+    "eventSource": "cli",
+    "showProgressBar": true,
+    "repeat": 1,
+    "maxConcurrency": 4,
+    "cache": false
+  }
+}
